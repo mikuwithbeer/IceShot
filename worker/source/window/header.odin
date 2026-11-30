@@ -198,7 +198,7 @@ draw_header_extra :: proc(head: ^Header, global: ^state.State) {
 
 		if raylib.GuiDropdownBox(
 			head.picker_format,
-			"HEX;RGB;RGBA;HSL",
+			"HEX;RGB;RGBA;HSL;CMYK",
 			&global.picker.select,
 			global.picker.active,
 		) {

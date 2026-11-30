@@ -200,6 +200,16 @@ picker :: proc(act: Picker, allocator := context.allocator) -> error.Error {
 			l * 100.0,
 			allocator = allocator,
 		)
+	case 4:
+		c, m, y, k := rgb_to_cmyk(act.color)
+		content = fmt.aprintf(
+			"cmyk(%.1f%%, %.1f%%, %.1f%%, %.1f%%)",
+			c * 100.0,
+			m * 100.0,
+			y * 100.0,
+			k * 100.0,
+			allocator = allocator,
+		)
 	case:
 		// Default to hexadecimal formatting when no specific mode is selected.
 		content = fmt.aprintf(
@@ -418,5 +428,20 @@ rgb_to_hsl :: proc(color: raylib.Color) -> (hue, saturation, lightness: f32) {
 	}
 
 	hue *= 60.0
+	return
+}
+
+@(private = "file")
+rgb_to_cmyk :: proc(color: raylib.Color) -> (cyan, magenta, yellow, key: f32) {
+	r, g, b := f32(color.r) / 255.0, f32(color.g) / 255.0, f32(color.b) / 255.0
+	key = 1.0 - max(r, g, b)
+
+	if key == 1.0 {
+		return
+	}
+
+	cyan = (1.0 - r - key) / (1.0 - key)
+	magenta = (1.0 - g - key) / (1.0 - key)
+	yellow = (1.0 - b - key) / (1.0 - key)
 	return
 }
