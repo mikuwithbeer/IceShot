@@ -105,13 +105,14 @@ Screenshots are saved to the output directory configured inside `worker.json`.
 
 #### General
 
-| Shortcut                  | Action      |
-| ------------------------- | ----------- |
-| `Command` + `Z`           | Undo        |
-| `Command` + `Shift` + `Z` | Redo        |
-| `Command` + `Shift` + `S` | Share Image |
-| `Command` + `C`           | Copy Image  |
-| `Command` + `S`           | Save Image  |
+| Shortcut                  | Action               |
+| ------------------------- | -------------------- |
+| `Command` + `Z`           | Undo                 |
+| `Command` + `Shift` + `Z` | Redo                 |
+| `Command` + `Shift` + `S` | Share Image          |
+| `Command` + `C`           | Copy Image           |
+| `Command` + `S`           | Save Image to Folder |
+| `Command` + `P`           | Save Image to Photos |
 
 #### Tools
 

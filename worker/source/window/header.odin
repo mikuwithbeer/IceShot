@@ -311,6 +311,8 @@ process_super_shortcut :: proc(global: ^state.State) {
 		} else {
 			global.process.save = true
 		}
+	} else if raylib.IsKeyPressed(.P) {
+		global.process.gallery = true
 	}
 }
 

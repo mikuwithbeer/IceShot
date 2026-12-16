@@ -35,6 +35,7 @@ Keyboard_Key :: enum c.int {
 	L           = 76,
 	M           = 77,
 	O           = 79,
+	P           = 80,
 	R           = 82,
 	S           = 83,
 	T           = 84,
