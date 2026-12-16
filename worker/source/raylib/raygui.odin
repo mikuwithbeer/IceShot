@@ -10,6 +10,7 @@ Gui_State :: enum c.int {
 Gui_Icon_Name :: enum c.int {
 	File_Open      = 5,
 	File_Save      = 6,
+	File_Gallery   = 12,
 	File_Copy      = 16,
 	Cursor_Pointer = 20,
 	Color_Picker   = 27,

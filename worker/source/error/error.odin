@@ -33,7 +33,7 @@ to_string :: proc(error: Error) -> cstring {
 	case .Out_Of_Memory:
 		return "Application ran out of memory."
 	case .Not_Permitted:
-		return "Please enable screen recording permission in System Settings and try again."
+		return "Please enable screen and photos permission in System Settings and try again."
 	case .Nothing_To_Undo:
 		return "There is nothing to undo." // This message is unreachable
 	case .Nothing_To_Redo:

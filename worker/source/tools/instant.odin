@@ -92,6 +92,20 @@ make_save :: proc(global: ^state.State, allocator := context.allocator) -> error
 	return .None
 }
 
+@(require_results)
+make_gallery :: proc(global: ^state.State, allocator := context.allocator) -> error.Error {
+	act := action.Gallery {
+		texture = global.frame.current,
+	}
+
+	action.gallery(act, allocator) or_return
+	state.show_gallery_message(&global.message)
+
+	free_gallery(global)
+
+	return .None
+}
+
 @(private = "file")
 free_rotate :: proc(global: ^state.State) {
 	global.process.rotate = false
@@ -120,6 +134,11 @@ free_copy :: proc(global: ^state.State) {
 @(private = "file")
 free_save :: proc(global: ^state.State) {
 	global.process.save = false
+}
+
+@(private = "file")
+free_gallery :: proc(global: ^state.State) {
+	global.process.gallery = false
 }
 
 @(private = "file", require_results)

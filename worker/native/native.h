@@ -45,6 +45,8 @@ bool copy_vision(Image image, bool is_barcode);
 
 bool share_image(Image image, const char *token);
 
+bool save_image(Image image);
+
 bool dark_mode();
 
 void error_box(const char *content);

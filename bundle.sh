@@ -73,6 +73,11 @@ cat <<EOF > "${BUNDLE_CONTENTS}/Info.plist"
     <key>NSSupportsAutomaticGraphicsSwitching</key>
     <true/>
 
+    <key>NSScreenCaptureUsageDescription</key>
+    <string>Allow IceShot to capture screenshots.</string>
+    <key>NSPhotoLibraryAddUsageDescription</key>
+    <string>Allow IceShot to save screenshots to Photos.</string>
+
     <key>NSHumanReadableCopyright</key>
     <string>Copyright © 2026 mikuwithbeer. Licensed under the BSD-2-Clause Plus Patent License.</string>
 </dict>

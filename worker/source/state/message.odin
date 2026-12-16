@@ -76,6 +76,11 @@ show_saved_message :: proc(message: ^Message) {
 	message.updated = time.now()
 }
 
+show_gallery_message :: proc(message: ^Message) {
+	message.content = "Added to your gallery. Future you says thanks!"
+	message.updated = time.now()
+}
+
 show_undo_message :: proc(message: ^Message) {
 	message.content = "Undone. Like it never happened!"
 	message.updated = time.now()

@@ -59,6 +59,9 @@ foreign native {
 	@(link_name = "share_image")
 	unsafe_share_image :: proc(image: Unsafe_Image, token: cstring) -> c.bool ---
 
+	@(link_name = "save_image")
+	unsafe_save_image :: proc(image: Unsafe_Image) -> c.bool ---
+
 	@(link_name = "dark_mode")
 	unsafe_dark_mode :: proc() -> c.bool ---
 

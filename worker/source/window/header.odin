@@ -23,6 +23,7 @@ Header :: struct {
 	share:          raylib.Rectangle,
 	copy:           raylib.Rectangle,
 	save:           raylib.Rectangle,
+	gallery:        raylib.Rectangle,
 	picker_format:  raylib.Rectangle,
 	picker_viewer:  raylib.Rectangle,
 	rectangle_type: raylib.Rectangle,
@@ -68,23 +69,24 @@ layout_header :: proc(head: ^Header, global: ^state.State) {
 	head.measure = {248, 32, 32, 32}
 	head.vision = {288, 32, 32, 32}
 
-	head.undo = {global.frame.screen.x - 200, 32, 32, 32}
-	head.redo = {global.frame.screen.x - 160, 32, 32, 32}
-	head.share = {global.frame.screen.x - 120, 32, 32, 32}
-	head.copy = {global.frame.screen.x - 80, 32, 32, 32}
-	head.save = {global.frame.screen.x - 40, 32, 32, 32}
+	head.undo = {global.frame.screen.x - 240, 32, 32, 32}
+	head.redo = {global.frame.screen.x - 200, 32, 32, 32}
+	head.share = {global.frame.screen.x - 160, 32, 32, 32}
+	head.copy = {global.frame.screen.x - 120, 32, 32, 32}
+	head.save = {global.frame.screen.x - 80, 32, 32, 32}
+	head.gallery = {global.frame.screen.x - 40, 32, 32, 32}
 
-	head.picker_format = {global.frame.screen.x - 320, 32, 72, 32}
-	head.picker_viewer = {global.frame.screen.x - 240, 32, 32, 32}
+	head.picker_format = {global.frame.screen.x - 360, 32, 72, 32}
+	head.picker_viewer = {global.frame.screen.x - 280, 32, 32, 32}
 
-	head.rectangle_type = {global.frame.screen.x - 280, 32, 72, 32}
-	head.rectangle_size = {global.frame.screen.x - 360, 32, 72, 32}
+	head.rectangle_type = {global.frame.screen.x - 320, 32, 72, 32}
+	head.rectangle_size = {global.frame.screen.x - 400, 32, 72, 32}
 
-	head.line_size = {global.frame.screen.x - 280, 32, 72, 32}
+	head.line_size = {global.frame.screen.x - 320, 32, 72, 32}
 
-	head.measure_type = {global.frame.screen.x - 280, 32, 72, 32}
+	head.measure_type = {global.frame.screen.x - 320, 32, 72, 32}
 
-	head.vision_type = {global.frame.screen.x - 300, 32, 92, 32}
+	head.vision_type = {global.frame.screen.x - 340, 32, 92, 32}
 }
 
 @(private = "file")
@@ -148,6 +150,8 @@ draw_header :: proc(head: ^Header, global: ^state.State) {
 	global.process.copy = raylib.GuiButton(head.copy, raylib.GuiIconText(.File_Copy, ""))
 
 	global.process.save = raylib.GuiButton(head.save, raylib.GuiIconText(.File_Save, ""))
+
+	global.process.gallery = raylib.GuiButton(head.gallery, raylib.GuiIconText(.File_Gallery, ""))
 
 	process_shortcut(global)
 
@@ -269,6 +273,9 @@ draw_header_hints :: proc(head: ^Header, global: ^state.State) {
 		} else if raylib.CheckCollisionPointRec(global.frame.cursor, head.save) {
 			text_point.x -= 80
 			raylib.DrawTextEx(global.frame.font, "Save Image", text_point, 16, 0, text_color)
+		} else if raylib.CheckCollisionPointRec(global.frame.cursor, head.gallery) {
+			text_point.x -= 120
+			raylib.DrawTextEx(global.frame.font, "Save To Gallery", text_point, 16, 0, text_color)
 		}
 	}
 }
@@ -343,6 +350,8 @@ process_header :: proc(head: ^Header, global: ^state.State) -> error.Error {
 		tools.make_copy(global) or_return
 	} else if global.process.save {
 		tools.make_save(global, head._allocator) or_return
+	} else if global.process.gallery {
+		tools.make_gallery(global, head._allocator) or_return
 	}
 
 	switch global.tool {

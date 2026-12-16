@@ -86,7 +86,8 @@ Process :: struct {
 	redo,
 	share,
 	copy,
-	save: bool,
+	save,
+	gallery: bool,
 }
 
 State :: struct {

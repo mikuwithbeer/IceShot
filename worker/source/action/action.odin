@@ -73,6 +73,10 @@ Save :: struct {
 	reveal:  bool,
 }
 
+Gallery :: struct {
+	texture: raylib.Texture2D,
+}
+
 Action :: union {
 	Crop,
 	Rectangle,
@@ -85,6 +89,7 @@ Action :: union {
 	Share,
 	Copy,
 	Save,
+	Gallery,
 }
 
 Result :: struct {
@@ -394,6 +399,21 @@ save :: proc(act: Save, allocator := context.allocator) -> error.Error {
 	}
 
 	return .None
+}
+
+@(require_results)
+gallery :: proc(act: Gallery, allocator := context.allocator) -> error.Error {
+	image := raylib.LoadImageFromTexture(act.texture)
+	defer raylib.UnloadImage(image)
+
+	unsafe_image := native.Unsafe_Image{image.data, uint(image.width), uint(image.height)}
+
+	ok := native.unsafe_save_image(unsafe_image)
+	if !ok {
+		return .Not_Permitted
+	} else {
+		return .None
+	}
 }
 
 @(private = "file")

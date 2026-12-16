@@ -22,7 +22,8 @@ FLAGS_LINKING = -framework Cocoa \
                 -framework CoreFoundation \
                 -framework CoreGraphics \
                 -framework ScreenCaptureKit \
-                -framework Vision
+                -framework Vision \
+                -framework Photos
 FLAGS_DEFAULT = -define:VERSION="$(VERSION)" -vet -strict-style -extra-linker-flags:"$(FLAGS_LINKING)"
 
 .PHONY: all debug release run clean

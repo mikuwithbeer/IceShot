@@ -4,6 +4,7 @@
 #import <Cocoa/Cocoa.h>
 #import <CoreGraphics/CoreGraphics.h>
 #import <Foundation/Foundation.h>
+#import <Photos/Photos.h>
 #import <ScreenCaptureKit/ScreenCaptureKit.h>
 #import <Vision/Vision.h>
 
@@ -403,6 +404,40 @@ bool share_image(Image image, const char *token) {
 
     [pasteboard clearContents];
     return [pasteboard setString:result forType:NSPasteboardTypeString];
+  }
+}
+
+bool save_image(Image image) {
+  @autoreleasepool {
+    if (!image.data || !image.width || !image.height) {
+      return false;
+    }
+
+    __auto_type representation = image_to_bitmap(image);
+    if (!representation) {
+      return false;
+    }
+
+    __auto_type png_data =
+        [representation representationUsingType:NSBitmapImageFileTypePNG
+                                     properties:@{}];
+
+    if (!png_data) {
+      return false;
+    }
+
+    NSError *error = nil;
+
+    return [[PHPhotoLibrary sharedPhotoLibrary]
+        performChangesAndWait:^{
+          __auto_type request =
+              [PHAssetCreationRequest creationRequestForAsset];
+
+          [request addResourceWithType:PHAssetResourceTypePhoto
+                                  data:png_data
+                               options:nil];
+        }
+                        error:&error];
   }
 }
 
