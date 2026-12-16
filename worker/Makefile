@@ -3,7 +3,7 @@ ODIN = odin
 
 ARGS    =
 NAME    = IceShotWorker
-VERSION = 2026.11.30
+VERSION = 2026.12.16
 
 SOURCE_PATH = source
 NATIVE_PATH = native

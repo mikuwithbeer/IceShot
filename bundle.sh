@@ -60,9 +60,9 @@ cat <<EOF > "${BUNDLE_CONTENTS}/Info.plist"
     <string>6.0</string>
 
     <key>CFBundleShortVersionString</key>
-    <string>2026.11.30</string>
+    <string>2026.12.16</string>
     <key>CFBundleVersion</key>
-    <string>2026113000</string>
+    <string>2026121600</string>
 
     <key>LSMinimumSystemVersion</key>
     <string>14.0</string>

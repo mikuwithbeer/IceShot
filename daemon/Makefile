@@ -2,7 +2,7 @@ CC = clang
 
 ARGS    =
 NAME    = IceShotDaemon
-VERSION = 2026.11.30
+VERSION = 2026.12.16
 
 SOURCE_PATH = source
 OUTPUT_PATH = output
